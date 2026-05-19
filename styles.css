@@ -38,9 +38,9 @@
   --text-xl: 24px;
 
   /* Motion */
-  --duration-fast: 100ms;
-  --duration-base: 200ms;
-  --duration-slow: 350ms;
+  --duration-fast: 300ms;
+  --duration-base: 500ms;
+  --duration-slow: 800ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -57,7 +57,18 @@
   padding-bottom: 3px; /* space for the underline */
   cursor: pointer;
 
-  transition: color var(--duration-base) var(--ease-out);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.text-button:hover {
+  color: var(--color-text-secondary);
+  background-color: var(--color-accent-hover);
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
 }
 
 /* Dotted base — always visible */
@@ -86,22 +97,14 @@
   width: 100%;
   height: 1.4px;
   background: var(--color-accent);
-  opacity: 0;
-  /* transform: scaleX(0); */
+  transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.text-button:hover {
-  color: var(--color-text-secondary);
-  background-color: var(--color-accent-hover);
 
-  transition:
-    color 0.4s var(--ease-out),
-    background-color 0.4s var(--ease-out);
-}
 
 .text-button:hover::after {
-  opacity: 1;
-  /* transform: scaleX(1); */
+  transform: scaleX(1);
 }
+
