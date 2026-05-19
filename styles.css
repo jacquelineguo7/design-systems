@@ -6,7 +6,7 @@
   --color-surface: ;
   --color-border: ;
   --color-text-primary: #3C3C3C;
-  --color-text-secondary: #92B2D0;
+  --color-text-secondary: #425c74;
   --color-accent: #92B2D0;
   --color-accent-hover: ;
   --color-danger: ;
@@ -45,48 +45,56 @@
 }
 
 
-.text-button{
+.text-button {
   font-family: 'Commissioner';
-  text-decoration: underline dotted;
   color: var(--color-text-primary);
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 1.4px;
-  text-underline-offset: 4px;
   background: none;
   border: none;
+  position: relative; /* required for pseudo-elements */
+  text-decoration: none;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 3px; /* space for the underline */
+  cursor: pointer;
 
-  transition:
-  color var(--duration-base) var(--ease-out),
-  text-decoration-color var(--duration-base) var(--ease-out);
+  transition: color var(--duration-base) var(--ease-out);
 }
 
-.text-button:hover {
-  color: var(--color-text-secondary); /* Darkens the background */
-  text-decoration-color: var(--color-text-secondary);
-  text-decoration-thickness: 1.4px;
-  text-decoration-style: solid
+/* Dotted base — always visible */
+.text-button::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.4px;
+  background-image: linear-gradient(
+    to right,
+    var(--color-accent) 40%,
+    transparent 40%
+  );
+  background-size: 4px 1.4px; /* controls dot density */
+  background-repeat: repeat-x;
 }
 
+/* Solid line — slides in from left on hover */
 .text-button::after {
   content: '';
   position: absolute;
-  width: 100%;
-  height: 1.4px;
   bottom: 0;
   left: 0;
+  width: 100%;
+  height: 1.4px;
+  background: var(--color-accent);
   transform: scaleX(0);
-  transform-origin: bottom left;
-  transition: transform 0.3s ease;
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.text-button:hover {
+  color: var(--color-text-secondary);
 }
 
 .text-button:hover::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 1.4px;
-  bottom: 0;
-  left: 0;
-  transform: scaleX(0);
-  transform-origin: bottom left;
-  transition: transform 0.3s ease;
+  transform: scaleX(1);
 }
