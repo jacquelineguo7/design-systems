@@ -1,5 +1,3 @@
-@import url('https://googleapis.com');
-
 :root {
   /* Color */
   --color-bg: none;
@@ -102,9 +100,77 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-
-
 .text-button:hover::after {
   transform: scaleX(1);
 }
 
+
+.text-button-two {
+  font-family: 'Commissioner';
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+  position: relative; /* required for pseudo-elements */
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  padding-left: 0;
+  padding-right: 0;
+  cursor: pointer;
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.text-button-two:hover {
+  color: var(--color-text-secondary);
+  background-color: var(--color-accent-hover);
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.text-button-three {
+  font-family: 'Commissioner';
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+  position: relative; /* required for pseudo-elements */
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  padding-left: 0;
+  padding-right: 0;
+  cursor: pointer;
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+.text-button::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.4px;
+  background-image: linear-gradient(
+    to right,
+    var(--color-accent) 40%,
+    transparent 40%
+  );
+  background-size: 4px 1.4px; /* controls dot density */
+  background-repeat: repeat-x;
+}
+
+.text-button-three:hover {
+  color: var(--color-text-secondary);
+  background-color: var(--color-accent-hover);
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
