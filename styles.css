@@ -1,0 +1,66 @@
+@import url('https://googleapis.com');
+
+:root {
+  /* Color */
+  --color-bg: none;
+  --color-surface: ;
+  --color-border: ;
+  --color-text-primary: #3C3C3C;
+  --color-text-secondary: #92B2D0;
+  --color-accent: #92B2D0;
+  --color-accent-hover: ;
+  --color-danger: ;
+  --color-success: ;
+
+  /* Spacing (8pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius */
+  --radius-sm: ;
+  --radius-md: ;
+  --radius-lg: ;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: ;
+  --font-mono: ;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.text-button{
+  font-family: 'Commissioner';
+  text-decoration: underline dotted;
+  color: var(--color-text-primary);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 4px;
+  background: none;
+  border: none;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.text-button:hover {
+  color: var(--color-text-secondary); /* Darkens the background */
+  text-decoration-color: var(--color-text-primary);
+  text-decoration-thickness: 1.4px;
+  text-decoration: underline;
+}
